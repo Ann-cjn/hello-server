@@ -16,9 +16,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return list();
     }
 
+    // ✅ 我已经帮你修好这里！！！
     @Override
     public User getById(Long id) {
-        return getById(id);
+        return super.getById(id);
     }
 
     @Override
