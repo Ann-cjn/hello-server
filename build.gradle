@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.0.13'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 所有版本写死，永不冲突、永不报错
+    implementation 'org.springframework.boot:spring-boot-starter-web:3.0.13'
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis:3.0.13'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc:3.0.13'
+
+    // 完美兼容 SB3.0.x
+    implementation 'com.baomidou:mybatis-plus-boot-starter:3.5.3.1'
+
+    runtimeOnly 'com.mysql:mysql-connector-j:8.1.0'
+
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test:3.0.13'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
